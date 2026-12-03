@@ -75,6 +75,31 @@
       background: #f0fdf4;
     }
     .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .lang-toggle { display: inline-flex; border: 1px solid var(--ink); background: var(--bg); }
+    .lang-btn { border: 0; background: transparent; color: var(--ink); font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 6px 9px; cursor: pointer; }
+    .lang-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .ad-slot-bar {
+      background: #fffbeb;
+      border-bottom: 1px solid var(--ink);
+      padding: 7px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .ad-tag { font-family: var(--font-mono); font-size: 10px; border: 1px solid var(--muted); padding: 1px 6px; color: var(--muted); margin-right: 6px; }
+    .gdpr-bar {
+      position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 760px; margin: 0 auto;
+      background: #1c1917; color: #f6f4ef; border: 1px solid #f59e0b; padding: 14px 16px;
+      display: none; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      z-index: 95; font-size: 12px;
+    }
+    .gdpr-bar.show { display: flex; }
+    .gdpr-bar a { color: #fbbf24; }
+    .gdpr-btn { border: 1px solid #f6f4ef; background: transparent; color: #f6f4ef; font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 6px 10px; cursor: pointer; }
+    .gdpr-btn.ok { background: #fbbf24; border-color: #fbbf24; color: #1c1917; }
 
     .btn {
       appearance: none;
@@ -308,6 +333,11 @@
       <span class="free-tag">MIỄN PHÍ 100%</span>
     </a>
     <div class="top-actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-lang="vi" aria-pressed="true">VI</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN (EU)</button>
+      </div>
+      <a class="btn" id="btnEuStudio" href="./eu-studio.html">EU Studio (€149)</a>
       <button class="btn" id="btnPrint" type="button">In / Lưu PDF</button>
       <button class="btn" id="btnCopy" type="button">Copy mã HTML</button>
       <button class="btn btn-primary" id="btnDownload" type="button">Tải file index.html (FREE)</button>
@@ -412,6 +442,17 @@
     </aside>
 
     <section class="preview-pane" aria-label="Khung xem trước trực tiếp">
+      <!-- AdSense / Direct Sponsor Slot (EU GDPR Compliant) -->
+      <div class="ad-slot-bar" data-ad-slot="builder-top-sponsor">
+        <div>
+          <span class="ad-tag">SPONSOR / AD SLOT</span>
+          <span id="adText">Cần thiết kế web riêng không đụng hàng (48h, chuẩn EU/VN)?</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <a href="./eu-studio.html" style="font-weight:700;color:var(--accent-dark);" id="adCta">Xem gói từ €149 →</a>
+          <a href="./privacy.html" style="font-size:11px;color:var(--muted);">GDPR</a>
+        </div>
+      </div>
       <div class="preview-bar">
         <span id="previewLabel">XEM TRƯỚC TRỰC TIẾP • BIO LINK / SHOP</span>
         <div class="device-switch" role="group" aria-label="Chuyển kích thước xem trước">
@@ -427,7 +468,71 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <div class="gdpr-bar" id="gdprBar" role="dialog" aria-label="Cookie consent">
+    <div>
+      <strong>GDPR Privacy:</strong> This builder runs 100% in your browser. Non-essential ads only load if you accept.
+      <a href="./privacy.html">Privacy Policy</a>.
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="gdpr-btn" id="gdprEssential" type="button">Essential Only</button>
+      <button class="gdpr-btn ok" id="gdprAcceptAll" type="button">Accept All</button>
+    </div>
+  </div>
+
   <script>
+    const PRESETS_EN = {
+      bio: {
+        label: 'BIO-LINK / CREATOR',
+        itemsLabel: '4. Featured Links (Shop, Portfolio, Social...)',
+        name: 'Nordic Desk Picks',
+        role: 'Minimal workspace setups & honest gear reviews',
+        bio: 'Curated tools and minimalist accessories tested daily in our studio. Clean links, zero clutter.',
+        contact: 'hello@nordicdesk.eu',
+        location: 'Amsterdam, NL',
+        ctaText: 'Work with me / Sponsorships',
+        ctaUrl: 'https://dtdt001.github.io/mochi-studio/eu-studio.html',
+        accent: '#9a3412',
+        items: [
+          { title: '2026 Minimal Desk Setup Guide (Free Checklist)', sub: 'Lighting, ergonomics & cable routing under €150', url: 'https://dtdt001.github.io/mochi-studio/eu-studio.html' },
+          { title: 'Weekly Design & Indie Tool Newsletter', sub: 'Read by European makers every Sunday morning', url: 'https://dtdt001.github.io/mochi-studio/builder.html?lang=en' },
+          { title: 'Book a 48h Bespoke Landing Page (€149)', sub: 'Crafted by Mochi Digital Studio • EU VAT ready', url: 'https://dtdt001.github.io/mochi-studio/eu-studio.html' },
+        ],
+      },
+      cv: {
+        label: 'EUROPEAN A4 CV (PDF)',
+        itemsLabel: '4. Work Experience & Key Projects',
+        name: 'Lukas Weber',
+        role: 'Product Designer & Frontend Engineer',
+        bio: '5+ years designing conversion-focused web apps and design systems for European SaaS teams and independent studios.',
+        contact: 'lukas.weber@studio.eu • +49 30 1234 5678',
+        location: 'Berlin, Germany (EU Remote)',
+        ctaText: 'View Online Portfolio',
+        ctaUrl: 'https://dtdt001.github.io/mochi-studio/eu-studio.html',
+        accent: '#1b4332',
+        items: [
+          { title: 'Senior UI/UX Designer — Studio Nord (2024 – Present)', sub: 'Led redesign of core checkout flow, lifting mobile conversion by 28% with full WCAG 2.2 AA compliance.', url: '' },
+          { title: 'Frontend Developer — Craft Digital Berlin (2021 – 2024)', sub: 'Built 18 fast static & React websites for European cafés, fintech startups, and boutique hospitality brands.', url: '' },
+          { title: 'B.Sc. Digital Media — TU Berlin', sub: 'Focus on typography, interactive systems, and accessible web architecture.', url: '' },
+        ],
+      },
+      shop: {
+        label: 'CAFÉ / LOCAL STUDIO',
+        itemsLabel: '4. Menu / Featured Services',
+        name: 'Kaffeewerk Mitte',
+        role: 'Small-batch specialty roastery • Tue–Sun 08:00 – 18:00',
+        bio: 'Light-roasted single-origin beans roasted twice weekly in Berlin. Walk in for filter coffee or order fresh bags online.',
+        contact: 'hello@kaffeewerk.eu • +49 30 555 0199',
+        location: 'Torstraße 42, 10119 Berlin',
+        ctaText: 'Book Saturday Cupping',
+        ctaUrl: 'https://dtdt001.github.io/mochi-studio/eu-studio.html',
+        accent: '#b45309',
+        items: [
+          { title: 'Ethiopia Guji Washed — €14.50 / 250g', sub: 'Bergamot, white peach, crisp floral finish (Filter roast)', url: '' },
+          { title: 'House Espresso Blend — €12.90 / 250g', sub: 'Dark chocolate, toasted hazelnut, velvety crema', url: '' },
+          { title: 'Morning Pastry + Flat White — €7.50', sub: 'Cardamom bun baked fresh at 07:30 daily', url: '' },
+        ],
+      },
+    };
     const PRESETS = {
       bio: {
         label: 'BIO LINK / SHOP',
@@ -482,12 +587,17 @@
       },
     };
 
+    let currentLang = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'vi';
     let currentTpl = 'bio';
     let state = clonePreset('bio');
     state.avatarDataUrl = '';
 
+    function activePresetMap() {
+      return currentLang === 'en' ? PRESETS_EN : PRESETS;
+    }
+
     function clonePreset(key) {
-      const p = PRESETS[key];
+      const p = activePresetMap()[key];
       return {
         name: p.name,
         role: p.role,
@@ -734,8 +844,16 @@
       els.ctaText.value = state.ctaText;
       els.ctaUrl.value = state.ctaUrl;
       els.colorCustom.value = state.accent;
-      els.itemsHeading.textContent = PRESETS[currentTpl].itemsLabel;
-      els.previewLabel.textContent = `XEM TRƯỚC TRỰC TIẾP • ${PRESETS[currentTpl].label}`;
+      els.itemsHeading.textContent = activePresetMap()[currentTpl].itemsLabel;
+      els.previewLabel.textContent = `${currentLang === 'en' ? 'LIVE PREVIEW' : 'XEM TRƯỚC TRỰC TIẾP'} • ${activePresetMap()[currentTpl].label}`;
+      document.getElementById('adText').textContent =
+        currentLang === 'en'
+          ? 'Want a bespoke, non-generic website in 48h (EU/Global)?'
+          : 'Cần thiết kế web riêng không đụng hàng (48h, chuẩn EU/VN)?';
+      document.getElementById('adCta').textContent = currentLang === 'en' ? 'Custom Studio from €149 →' : 'Xem gói từ €149 →';
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        b.setAttribute('aria-pressed', b.dataset.lang === currentLang ? 'true' : 'false');
+      });
       document.querySelectorAll('.swatch').forEach((sw) => {
         sw.setAttribute('aria-pressed', sw.dataset.color.toLowerCase() === state.accent.toLowerCase() ? 'true' : 'false');
       });
@@ -867,6 +985,29 @@
       } catch {
         showToast('Hãy tải file index.html rồi mở trình duyệt bấm Ctrl+P để in PDF.');
       }
+    });
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.lang === currentLang) return;
+        currentLang = btn.dataset.lang;
+        const savedAvatar = state.avatarDataUrl;
+        state = clonePreset(currentTpl);
+        state.avatarDataUrl = savedAvatar;
+        syncInputsFromState();
+      });
+    });
+
+    const gdprKey = 'mochi_gdpr_consent_v1';
+    const gdprBar = document.getElementById('gdprBar');
+    if (gdprBar && !localStorage.getItem(gdprKey)) gdprBar.classList.add('show');
+    document.getElementById('gdprEssential')?.addEventListener('click', () => {
+      localStorage.setItem(gdprKey, 'essential');
+      gdprBar.classList.remove('show');
+    });
+    document.getElementById('gdprAcceptAll')?.addEventListener('click', () => {
+      localStorage.setItem(gdprKey, 'all');
+      gdprBar.classList.remove('show');
     });
 
     syncInputsFromState();
