@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mochi Digital Studio — Bespoke Web Design &amp; Free Static Builder for Europe</title>
+  <meta name="description" content="Independent digital design studio crafting fast, editorial & Swiss-grid websites for European cafés, studios, and founders. Starting at €149 with 48h delivery." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='18' font-weight='700' fill='%23fff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #ffffff;
+      --ink: #141414;
+      --muted: #52504b;
+      --line: #141414;
+      --accent: #9a3412;
+      --forest: #1b4332;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-ui: 'Be Vietnam Pro', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); line-height: 1.6; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .wrap { max-width: 1240px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--surface); }
+
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 24px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; }
+    .brand { font-weight: 600; letter-spacing: 0.08em; text-decoration: none; }
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .nav-links a { text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent); }
+    .lang-pill { border: 1px solid var(--line); padding: 4px 10px; text-decoration: none; background: var(--bg); }
+
+    .hero { display: grid; grid-template-columns: 7fr 5fr; border-bottom: 1px solid var(--line); }
+    .hero-main { padding: clamp(32px, 6vw, 72px) clamp(20px, 4vw, 48px); border-right: 1px solid var(--line); }
+    .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    h1 { margin: 14px 0 18px; font-family: var(--font-display); font-size: clamp(42px, 6vw, 76px); line-height: 1.05; font-weight: 700; }
+    .lead { font-size: 16.5px; color: var(--muted); max-width: 54ch; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: var(--font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+    .btn:hover { background: var(--ink); color: #fff; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #7c2d12; border-color: #7c2d12; }
+
+    .hero-aside { background: var(--forest); color: #f4f1ea; padding: 36px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .aside-stat { font-family: var(--font-display); font-size: 56px; line-height: 1; color: #e9c46a; }
+    .aside-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid rgba(255,255,255,0.22); }
+    .aside-list li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.22); font-size: 13.5px; display: flex; justify-content: space-between; }
+
+    /* AdSense / Direct Sponsor Ready Slot (Transparent & Non-Intrusive) */
+    .sponsor-bar { padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--bg); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; }
+    .sponsor-tag { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border: 1px solid var(--muted); color: var(--muted); text-transform: uppercase; margin-right: 8px; }
+
+    .sec-head { padding: 22px 24px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; background: var(--bg); }
+    .sec-head h2 { margin: 0; font-family: var(--font-display); font-size: 32px; line-height: 1.15; }
+    .sec-head span { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+    .cell { padding: 28px 24px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+    .cell:last-child { border-right: 0; }
+    .price { font-family: var(--font-display); font-size: 46px; font-weight: 700; line-height: 1; color: var(--accent); }
+    .cell h3 { margin: 0; font-size: 19px; }
+    .cell p { margin: 0; font-size: 14px; color: var(--muted); }
+    .cell ul { margin: 6px 0 12px; padding-left: 18px; font-size: 13.5px; color: #334155; flex: 1; }
+    .cell ul li { margin-bottom: 5px; }
+
+    .brief-section { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+    .brief-box { padding: 36px 28px; }
+    .brief-box:first-child { border-right: 1px solid var(--line); background: var(--bg); }
+    label { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-family: var(--font-ui); font-size: 14px; padding: 10px 12px; margin-bottom: 12px; }
+
+    .footer { padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+    /* GDPR Cookie Consent Banner */
+    .gdpr-banner {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      max-width: 780px;
+      margin: 0 auto;
+      background: #141414;
+      color: #f4f1ea;
+      border: 1px solid #e9c46a;
+      padding: 16px 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      z-index: 90;
+      font-size: 12.5px;
+    }
+    .gdpr-banner.show { display: flex; }
+    .gdpr-banner a { color: #e9c46a; }
+    .gdpr-actions { display: flex; gap: 8px; }
+    .gdpr-btn { border: 1px solid #f4f1ea; background: transparent; color: #f4f1ea; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; padding: 7px 12px; cursor: pointer; }
+    .gdpr-btn.accept { background: #e9c46a; border-color: #e9c46a; color: #141414; }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .brief-section { grid-template-columns: 1fr; }
+      .hero-main, .cell, .brief-box:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+      .cell:last-child { border-bottom: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="./eu-studio.html">MOCHI DIGITAL STUDIO // EUROPE &amp; GLOBAL</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./builder.html?lang=en">Free Builder</a>
+        <a href="#pricing">Pricing (EUR)</a>
+        <a href="#brief">Request Preview</a>
+        <a href="./privacy.html">GDPR Privacy</a>
+        <a class="lang-pill" href="./index.html">VI 🇻🇳</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-main">
+        <div class="kicker">Independent Web Design Studio • EU / UK Remote</div>
+        <h1>Distinctive websites.<br>Zero generic templates.</h1>
+        <p class="lead">
+          We craft fast, editorial &amp; Swiss-grid websites for European cafés, boutique hotels, creative studios, and independent founders — delivered in 48 hours with zero monthly lock-in.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#brief">Get a Free 60s Concept</a>
+          <a class="btn" href="./builder.html?lang=en">Try Free Template Builder →</a>
+        </div>
+      </div>
+
+      <aside class="hero-aside">
+        <div>
+          <div class="kicker" style="color:#e9c46a;">Built for European Standards</div>
+          <div class="aside-stat">48h</div>
+          <p style="margin:6px 0 0;font-size:14px;color:#dbe7e0;">First live interactive preview delivered before you commit.</p>
+        </div>
+        <ul class="aside-list">
+          <li><span>EU VAT &amp; Invoice Ready</span><strong>Gumroad / Wise</strong></li>
+          <li><span>WCAG 2.2 AA + GDPR</span><strong>Included</strong></li>
+          <li><span>Zero-Cost Static Hosting</span><strong>Cloudflare / Netlify</strong></li>
+          <li><span>Languages</span><strong>EN / VI (EU Ready)</strong></li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- AdSense / Sponsor Ready Slot (activates Google AdSense cleanly once custom domain + CMP is linked) -->
+    <div class="sponsor-bar" id="adSlotTop" data-ad-slot="eu-top-banner">
+      <div>
+        <span class="sponsor-tag">Partner / Ad Slot</span>
+        <strong>Need a €0/mo static site right now?</strong> Use our browser-based <em>Mochi Builder Free</em> — export clean HTML in 60 seconds, no sign-up required.
+      </div>
+      <a class="btn" style="padding:7px 12px;" href="./builder.html?lang=en">Launch Free Tool →</a>
+    </div>
+
+    <div class="sec-head" id="pricing">
+      <h2>Transparent Pricing in EUR</h2>
+      <span>NO RECURRING FEES • YOU OWN 100% OF THE SOURCE CODE</span>
+    </div>
+
+    <section class="grid-3">
+      <article class="cell">
+        <div class="kicker">01 / Free &amp; DIY</div>
+        <div class="price">€0</div>
+        <h3>Mochi Builder Free</h3>
+        <p>Start immediately in your browser with 3 distinct templates and download a standalone HTML file.</p>
+        <ul>
+          <li>Editorial Bio-Link, A4 PDF CV &amp; Local Shop</li>
+          <li>Live Desktop &amp; Mobile 390px preview</li>
+          <li>100% client-side, GDPR-friendly</li>
+        </ul>
+        <a class="btn" href="./builder.html?lang=en">Open Builder Free →</a>
+      </article>
+
+      <article class="cell" style="background:#fffdf7;">
+        <div class="kicker">02 / Most Popular in EU</div>
+        <div class="price">€149</div>
+        <h3>48h Bespoke Landing Page</h3>
+        <p>Custom art direction tailored to your café, studio, SaaS, or freelance brand — no recycled templates.</p>
+        <ul>
+          <li>2 distinct creative directions to pick from</li>
+          <li>Mobile-first, WCAG AA &amp; GDPR banner</li>
+          <li>Custom domain &amp; free hosting setup</li>
+        </ul>
+        <a class="btn btn-primary" href="#brief">Request This Package →</a>
+      </article>
+
+      <article class="cell">
+        <div class="kicker">03 / Full Brand Presence</div>
+        <div class="price">€390</div>
+        <h3>Boutique Multi-Page Site</h3>
+        <p>Complete 3–5 page editorial or Swiss-grid website with interactive tools (calculators, menus, booking).</p>
+        <ul>
+          <li>Custom Typography &amp; Design System</li>
+          <li>SEO metadata + Lighthouse optimization</li>
+          <li>EU VAT compliant checkout via MoR / Wise</li>
+        </ul>
+        <a class="btn" href="#brief">Discuss Your Project →</a>
+      </article>
+    </section>
+
+    <section class="brief-section" id="brief">
+      <div class="brief-box">
+        <div class="kicker">Value-First Process</div>
+        <h2 style="font-family:var(--font-display);font-size:34px;margin:10px 0 12px;line-height:1.15;">Start with a brief — get a concept first.</h2>
+        <p style="font-size:14.5px;color:var(--muted);">
+          Tell us your business type, current URL (if any), and preferred visual direction. We reply with a tailored brief summary ready to send via email — zero spam, strict GDPR compliance.
+        </p>
+        <p style="font-size:13px;color:var(--muted);margin-top:18px;">
+          <strong>Sponsor / Advertising Inquiries:</strong> Reach European indie founders &amp; makers using our free web tools.
+        </p>
+      </div>
+
+      <div class="brief-box">
+        <form id="briefForm" novalidate>
+          <label for="bName">Your Name / Studio</label>
+          <input id="bName" type="text" placeholder="e.g. Lukas Weber — Kaffeewerk Berlin" required />
+          <label for="bPkg">Package Interest</label>
+          <select id="bPkg">
+            <option value="€149 — 48h Bespoke Landing Page">€149 — 48h Bespoke Landing Page</option>
+            <option value="€390 — Boutique Multi-Page Site">€390 — Boutique Multi-Page Site</option>
+            <option value="Sponsor / Ad Slot Inquiry">Sponsor / Ad Slot Inquiry</option>
+          </select>
+          <label for="bNote">Project Goal / Current Website</label>
+          <textarea id="bNote" rows="3" placeholder="Tell us what you need (e.g. mobile redesign, menu page, portfolio)..."></textarea>
+          <button class="btn btn-primary" type="submit">Copy Structured Inquiry Brief</button>
+          <div id="briefMsg" style="margin-top:10px;font-size:13px;font-weight:600;color:var(--forest);" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Mochi Digital Studio • International Web Design &amp; Free Static Tools</span>
+      <div>
+        <a href="./privacy.html">GDPR Privacy Policy</a> •
+        <a href="./builder.html?lang=en">Free Builder</a> •
+        <a href="./index.html">Vietnamese Portfolio</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- GDPR Cookie Consent Banner -->
+  <div class="gdpr-banner" id="gdprBanner" role="dialog" aria-label="Cookie consent">
+    <div>
+      <strong>Privacy &amp; Cookies (GDPR):</strong> We use only essential browser storage by default. Advertising scripts only load if you consent.
+      <a href="./privacy.html">Read Privacy Policy</a>.
+    </div>
+    <div class="gdpr-actions">
+      <button class="gdpr-btn" id="gdprReject" type="button">Essential Only</button>
+      <button class="gdpr-btn accept" id="gdprAccept" type="button">Accept All</button>
+    </div>
+  </div>
+
+  <script>
+    const consentKey = 'mochi_gdpr_consent_v1';
+    const banner = document.getElementById('gdprBanner');
+    if (!localStorage.getItem(consentKey)) banner.classList.add('show');
+    document.getElementById('gdprReject').addEventListener('click', () => {
+      localStorage.setItem(consentKey, 'essential');
+      banner.classList.remove('show');
+    });
+    document.getElementById('gdprAccept').addEventListener('click', () => {
+      localStorage.setItem(consentKey, 'all');
+      banner.classList.remove('show');
+    });
+
+    document.getElementById('briefForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bName').value.trim();
+      const pkg = document.getElementById('bPkg').value;
+      const note = document.getElementById('bNote').value.trim();
+      const msg = document.getElementById('briefMsg');
+      if (name.length < 2) {
+        msg.style.color = '#9a3412';
+        msg.textContent = 'Please enter your name or studio name first.';
+        return;
+      }
+      const briefText = `Hello Mochi Digital Studio,\n\nName/Studio: ${name}\nPackage: ${pkg}\nDetails: ${note || 'Looking for a fresh, non-generic website.'}\n\nSent via Mochi EU Studio page.`;
+      try {
+        await navigator.clipboard.writeText(briefText);
+        msg.style.color = '#1b4332';
+        msg.textContent = 'Inquiry brief copied to clipboard! Paste it into your email or LinkedIn DM.';
+      } catch {
+        msg.style.color = '#1b4332';
+        msg.textContent = 'Brief prepared! Contact Mochi Digital Studio directly with your details.';
+      }
+    });
+  </script>
+</body>
+</html>
