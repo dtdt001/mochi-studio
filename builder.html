@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mochi Builder Free — Tạo Website Theo Template Miễn Phí | Mochi Studio</title>
+  <meta name="description" content="Công cụ tạo website miễn phí theo template (Bio Link, CV A4 in PDF, Trang Quán/Dịch Vụ). Tự chỉnh trực tiếp, tải file index.html dùng ngay, 0đ chi phí." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --panel: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --line: #d6d3cd;
+      --accent: #b45309;
+      --accent-dark: #92400e;
+      --ok: #15803d;
+      --font-ui: 'Be Vietnam Pro', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      line-height: 1.5;
+    }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--panel);
+      border-bottom: 1px solid var(--ink);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 8px;
+    }
+    .brand-name { font-weight: 800; font-size: 16px; }
+    .free-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border: 1px solid var(--ok);
+      color: var(--ok);
+      background: #f0fdf4;
+    }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--panel);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .btn:hover { background: var(--ink); color: #fff; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; }
+
+    /* Main Split Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 430px minmax(0, 1fr);
+      min-height: calc(100vh - 59px);
+    }
+
+    /* Left Editor Panel */
+    .editor {
+      background: var(--panel);
+      border-right: 1px solid var(--ink);
+      padding: 18px 20px 36px;
+      overflow-y: auto;
+      max-height: calc(100vh - 59px);
+    }
+    .sec {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec:last-child { border-bottom: 0; margin-bottom: 0; }
+    .sec-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    /* Template Selector Cards */
+    .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tpl-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 10px 8px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .tpl-btn strong { font-size: 12px; color: var(--ink); }
+    .tpl-btn span { font-size: 10.5px; color: var(--muted); }
+    .tpl-btn[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: #fffbeb;
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .field { margin-bottom: 10px; }
+    .field-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    input[type="text"], input[type="url"], textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fafaf9;
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      padding: 8px 10px;
+    }
+    input[type="text"]:focus, input[type="url"]:focus, textarea:focus {
+      background: #fff;
+      border-color: var(--ink);
+    }
+    textarea { resize: vertical; min-height: 64px; }
+
+    /* Swatches */
+    .swatches { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      padding: 0;
+    }
+    .swatch[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* Dynamic Items List */
+    .item-row {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .item-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .del-btn {
+      border: 0;
+      background: transparent;
+      color: #b91c1c;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    /* Upgrade / Deploy Info Box */
+    .pro-box {
+      border: 1px solid var(--ink);
+      background: #fffbeb;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .pro-box strong { display: block; margin-bottom: 4px; font-size: 13px; }
+    .pro-box a { color: var(--accent-dark); font-weight: 700; }
+
+    /* Right Live Preview Panel */
+    .preview-pane {
+      display: flex;
+      flex-direction: column;
+      background: #e7e5e0;
+      min-width: 0;
+    }
+    .preview-bar {
+      background: var(--bg);
+      border-bottom: 1px solid var(--ink);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+    .device-switch { display: flex; gap: 6px; }
+    .dev-btn {
+      border: 1px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .dev-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+    .preview-stage {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: auto;
+    }
+    .preview-frame {
+      width: 100%;
+      height: calc(100vh - 140px);
+      min-height: 620px;
+      border: 1px solid var(--ink);
+      background: #fff;
+      transition: width 0.2s ease;
+    }
+    .preview-frame.mobile {
+      width: 390px;
+      max-width: 100%;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+      z-index: 80;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .editor { max-height: none; border-right: 0; border-bottom: 1px solid var(--ink); }
+      .preview-frame { height: 700px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">MOCHI</span>
+      <span class="brand-name">Builder Free</span>
+      <span class="free-tag">MIỄN PHÍ 100%</span>
+    </a>
+    <div class="top-actions">
+      <button class="btn" id="btnPrint" type="button">In / Lưu PDF</button>
+      <button class="btn" id="btnCopy" type="button">Copy mã HTML</button>
+      <button class="btn btn-primary" id="btnDownload" type="button">Tải file index.html (FREE)</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="editor" aria-label="Bảng chỉnh sửa nội dung website">
+      <section class="sec">
+        <h2 class="sec-title">1. Chọn mẫu website (3 phong cách riêng)</h2>
+        <div class="tpl-grid" role="group" aria-label="Chọn template">
+          <button class="tpl-btn" type="button" data-tpl="bio" aria-pressed="true">
+            <strong>Bio Link / Shop</strong>
+            <span>Editorial ấm áp</span>
+          </button>
+          <button class="tpl-btn" type="button" data-tpl="cv" aria-pressed="false">
+            <strong>CV Chuẩn A4</strong>
+            <span>Tối giản, in PDF</span>
+          </button>
+          <button class="tpl-btn" type="button" data-tpl="shop" aria-pressed="false">
+            <strong>Quán / Dịch vụ</strong>
+            <span>Swiss Grid 1px</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title">2. Thông tin chính của bạn</h2>
+        <div class="field">
+          <label for="fName">Tên thương hiệu / Họ tên</label>
+          <input id="fName" type="text" />
+        </div>
+        <div class="field">
+          <label for="fRole">Khẩu hiệu / Vị trí / Ngành nghề</label>
+          <input id="fRole" type="text" />
+        </div>
+        <div class="field">
+          <label for="fBio">Mô tả ngắn</label>
+          <textarea id="fBio"></textarea>
+        </div>
+        <div class="field-2">
+          <div class="field">
+            <label for="fContact">Liên hệ chính (SĐT / Email / Zalo)</label>
+            <input id="fContact" type="text" />
+          </div>
+          <div class="field">
+            <label for="fLocation">Địa chỉ / Khu vực</label>
+            <input id="fLocation" type="text" />
+          </div>
+        </div>
+        <div class="field-2">
+          <div class="field">
+            <label for="fCtaText">Chữ trên nút hành động</label>
+            <input id="fCtaText" type="text" />
+          </div>
+          <div class="field">
+            <label for="fCtaUrl">Đường dẫn nút (https://...)</label>
+            <input id="fCtaUrl" type="url" />
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title">3. Màu nhấn &amp; Ảnh đại diện</h2>
+        <div class="field">
+          <label>Chọn màu nhấn</label>
+          <div class="swatches" id="swatchBox">
+            <button class="swatch" type="button" data-color="#9a3412" style="background:#9a3412" aria-label="Đỏ son" aria-pressed="true"></button>
+            <button class="swatch" type="button" data-color="#1b4332" style="background:#1b4332" aria-label="Xanh rêu" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#0f766e" style="background:#0f766e" aria-label="Xanh ngọc trầm" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#1d4ed8" style="background:#1d4ed8" aria-label="Xanh dương đậm" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#b45309" style="background:#b45309" aria-label="Vàng hổ phách" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#18181b" style="background:#18181b" aria-label="Đen mực" aria-pressed="false"></button>
+            <input id="fColorCustom" type="color" value="#9a3412" aria-label="Tự chọn màu" style="width:32px;height:26px;border:1px solid var(--ink);padding:1px;cursor:pointer;" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="fAvatarFile">Ảnh đại diện (tùy chọn — tải từ máy, không gửi lên server)</label>
+          <input id="fAvatarFile" type="file" accept="image/*" style="font-size:12px;" />
+        </div>
+      </section>
+
+      <section class="sec">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h2 class="sec-title" style="margin:0;" id="itemsHeading">4. Danh sách liên kết / mục nội dung</h2>
+          <button class="btn btn-sm" id="btnAddItem" type="button">+ Thêm mục</button>
+        </div>
+        <div id="itemsContainer"></div>
+      </section>
+
+      <section class="sec">
+        <div class="pro-box">
+          <strong>Cách đưa file index.html lên mạng MIỄN PHÍ (1 phút)</strong>
+          1. Bấm <em>Tải file index.html (FREE)</em>.<br />
+          2. Kéo thả file vào <strong>Netlify Drop</strong> (app.netlify.com/drop) hoặc <strong>GitHub Pages</strong> để nhận link web chạy vĩnh viễn 0đ.<br />
+          <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);">
+            Muốn thiết kế riêng không đụng hàng, xóa chữ ký chân trang hoặc gắn tên miền <code>.vn/.com</code>?
+            <a href="./index.html">Xem bảng giá Mochi Studio →</a>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="preview-pane" aria-label="Khung xem trước trực tiếp">
+      <div class="preview-bar">
+        <span id="previewLabel">XEM TRƯỚC TRỰC TIẾP • BIO LINK / SHOP</span>
+        <div class="device-switch" role="group" aria-label="Chuyển kích thước xem trước">
+          <button class="dev-btn" type="button" data-dev="desktop" aria-pressed="true">Desktop</button>
+          <button class="dev-btn" type="button" data-dev="mobile" aria-pressed="false">Mobile 390px</button>
+        </div>
+      </div>
+      <div class="preview-stage">
+        <iframe id="previewFrame" class="preview-frame" title="Xem trước website đang thiết kế"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PRESETS = {
+      bio: {
+        label: 'BIO LINK / SHOP',
+        itemsLabel: '4. Danh sách nút liên kết (Shopee, TikTok, Zalo...)',
+        name: 'Tiệm Góc Nhỏ Của An',
+        role: 'Chia sẻ đồ gia dụng thông minh & góc làm việc tối giản',
+        bio: 'Tổng hợp những món đồ mình tự dùng thấy đáng tiền nhất. Toàn bộ link mua chính hãng đã kiểm tra kỹ.',
+        contact: 'hello@gocnhocuaan.vn',
+        location: 'TP. Hồ Chí Minh',
+        ctaText: 'Nhắn Zalo tư vấn nhanh',
+        ctaUrl: 'https://zalo.me/',
+        accent: '#9a3412',
+        items: [
+          { title: 'Tai nghe Bluetooth dạng kẹp không đau tai (209k)', sub: 'Shopee Mall • Đã dùng 3 tháng, pin 6 giờ', url: 'https://shopee.vn/' },
+          { title: 'Kênh TikTok Review đồ tiện ích mỗi tối', sub: 'Xem video mở hộp thực tế trước khi mua', url: 'https://www.tiktok.com/' },
+          { title: 'Bảng tổng hợp 20 món đồ bàn làm việc dưới 200k', sub: 'Cập nhật mỗi tuần • #Affiliate #QuangCao', url: 'https://dtdt001.github.io/mochi-studio/deals.html' },
+        ],
+      },
+      cv: {
+        label: 'CV CHUẨN A4 IN PDF',
+        itemsLabel: '4. Kinh nghiệm làm việc / Dự án nổi bật',
+        name: 'Nguyễn Minh Quân',
+        role: 'Chuyên viên Nội dung Số & Thiết kế Web',
+        bio: '3 năm kinh nghiệm xây dựng nội dung đa kênh, tối ưu landing page chuyển đổi và quản trị dự án số cho thương hiệu vừa và nhỏ.',
+        contact: '0901 234 567 • minhquan.work@email.com',
+        location: 'Quận 3, TP. Hồ Chí Minh',
+        ctaText: 'Xem Portfolio trực tuyến',
+        ctaUrl: 'https://dtdt001.github.io/mochi-studio/',
+        accent: '#1b4332',
+        items: [
+          { title: 'Trưởng nhóm Nội dung — Studio Sáng Tạo X (2024 – Nay)', sub: 'Xây dựng quy trình sản xuất 30 video ngắn/tháng và tăng 180% lượt truy cập tự nhiên.', url: '' },
+          { title: 'Chuyên viên Thiết kế Web Freelance (2022 – 2024)', sub: 'Hoàn thiện 14 landing page bán hàng và hồ sơ năng lực cho quán cà phê, spa và shop địa phương.', url: '' },
+          { title: 'Cử nhân Truyền thông Đa phương tiện — ĐH KHXH&NV', sub: 'GPA 3.45/4.0 • Thành thạo HTML/CSS, Figma, biên tập nội dung và phân tích số liệu.', url: '' },
+        ],
+      },
+      shop: {
+        label: 'QUÁN / DỊCH VỤ ĐỊA PHƯƠNG',
+        itemsLabel: '4. Thực đơn / Bảng giá dịch vụ nổi bật',
+        name: 'Tiệm Bánh Mì Nướng Bơ Đồi Thông',
+        role: 'Bánh nướng lò gạch mỗi sáng • 06:30 – 20:00 hằng ngày',
+        bio: 'Ủ bột tự nhiên 18 giờ, bơ lạt nguyên chất, không chất bảo quản. Nhận đặt bánh hộp cho văn phòng và tiệc trà.',
+        contact: 'Hotline / Zalo: 0908 111 222',
+        location: '19 Trần Hưng Đạo, Đà Lạt',
+        ctaText: 'Đặt bánh giao nóng ngay',
+        ctaUrl: 'tel:0908111222',
+        accent: '#b45309',
+        items: [
+          { title: 'Bánh mì bơ tỏi phô mai nướng giòn — 45.000đ', sub: 'Mẻ nóng ra lò lúc 07:00, 11:00 và 16:00', url: '' },
+          { title: 'Sourdough nguyên cám ủ men tự nhiên — 75.000đ', sub: 'Ổ 500g, vỏ giòn rụm, ruột ẩm mềm', url: '' },
+          { title: 'Combo Sáng: 1 Bánh + 1 Cà phê Phin sữa — 65.000đ', sub: 'Áp dụng từ Thứ 2 đến Thứ 6 (06:30 – 10:00)', url: '' },
+        ],
+      },
+    };
+
+    let currentTpl = 'bio';
+    let state = clonePreset('bio');
+    state.avatarDataUrl = '';
+
+    function clonePreset(key) {
+      const p = PRESETS[key];
+      return {
+        name: p.name,
+        role: p.role,
+        bio: p.bio,
+        contact: p.contact,
+        location: p.location,
+        ctaText: p.ctaText,
+        ctaUrl: p.ctaUrl,
+        accent: p.accent,
+        avatarDataUrl: '',
+        items: p.items.map((x) => ({ ...x })),
+      };
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function safeHref(url) {
+      const u = String(url || '').trim();
+      if (!u) return '#';
+      if (/^(https?:|mailto:|tel:)/i.test(u)) return u;
+      return 'https://' + u;
+    }
+
+    function buildExportHtml() {
+      const s = state;
+      const initials = (s.name || 'M').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('').toUpperCase();
+      const avatarHtml = s.avatarDataUrl
+        ? `<img src="${s.avatarDataUrl}" alt="${esc(s.name)}" class="avatar-img" />`
+        : `<div class="avatar-fallback" aria-hidden="true">${esc(initials)}</div>`;
+
+      const footerBadge = `<footer class="mochi-credit">Tạo miễn phí với <a href="https://dtdt001.github.io/mochi-studio/builder.html" target="_blank" rel="noreferrer">Mochi Builder Free</a> • Mochi Studio</footer>`;
+
+      if (currentTpl === 'cv') {
+        const expHtml = s.items.map((it) => `
+          <article class="exp-item">
+            <h3>${esc(it.title)}</h3>
+            <p>${esc(it.sub)}</p>
+          </article>
+        `).join('');
+        return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CV — ${esc(s.name)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --accent: ${esc(s.accent)}; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f5f9; color: #0f172a; font-family: 'Be Vietnam Pro', system-ui, sans-serif; line-height: 1.6; padding: 24px 12px; }
+  .sheet { max-width: 820px; margin: 0 auto; background: #fff; border: 1px solid #cbd5e1; padding: clamp(24px, 5vw, 48px); }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 3px solid var(--accent); padding-bottom: 20px; flex-wrap: wrap; }
+  .head-left { display: flex; align-items: center; gap: 16px; }
+  .avatar-img, .avatar-fallback { width: 72px; height: 72px; object-fit: cover; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; color: var(--accent); background: #f8fafc; flex-shrink: 0; }
+  h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+  .role { margin: 4px 0 0; color: var(--accent); font-weight: 700; font-size: 14px; }
+  .contact { font-size: 12.5px; color: #475569; text-align: right; }
+  .sec-h { margin: 26px 0 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+  .bio { margin: 0; font-size: 14.5px; color: #334155; }
+  .exp-item { padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
+  .exp-item:last-child { border-bottom: 0; }
+  .exp-item h3 { margin: 0 0 4px; font-size: 15.5px; color: #0f172a; }
+  .exp-item p { margin: 0; font-size: 13.5px; color: #475569; }
+  .cta { display: inline-block; margin-top: 20px; padding: 10px 16px; background: var(--accent); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; }
+  .mochi-credit { max-width: 820px; margin: 14px auto 0; text-align: center; font-size: 11.5px; color: #64748b; }
+  .mochi-credit a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  @media print { body { background: #fff; padding: 0; } .sheet { border: 0; padding: 0; } .cta, .mochi-credit { display: none; } }
+  @media (max-width: 600px) { .contact { text-align: left; } }
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="head">
+      <div class="head-left">
+        ${avatarHtml}
+        <div>
+          <h1>${esc(s.name)}</h1>
+          <p class="role">${esc(s.role)}</p>
+        </div>
+      </div>
+      <div class="contact">
+        <div>${esc(s.contact)}</div>
+        <div>${esc(s.location)}</div>
+      </div>
+    </header>
+    <h2 class="sec-h">Giới thiệu năng lực</h2>
+    <p class="bio">${esc(s.bio)}</p>
+    <h2 class="sec-h">Kinh nghiệm &amp; Dự án nổi bật</h2>
+    ${expHtml}
+    ${s.ctaText ? `<a class="cta" href="${esc(safeHref(s.ctaUrl))}" target="_blank" rel="noreferrer">${esc(s.ctaText)} →</a>` : ''}
+  </main>
+  ${footerBadge}
+</body>
+</html>`;
+      }
+
+      if (currentTpl === 'shop') {
+        const cardsHtml = s.items.map((it, idx) => `
+          <article class="menu-item">
+            <div class="idx">0${idx + 1}</div>
+            <h3>${esc(it.title)}</h3>
+            <p>${esc(it.sub)}</p>
+          </article>
+        `).join('');
+        return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${esc(s.name)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root { --accent: ${esc(s.accent)}; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #efece6; color: #141414; font-family: 'Be Vietnam Pro', system-ui, sans-serif; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; background: #f8f6f1; border-left: 1px solid #141414; border-right: 1px solid #141414; min-height: 100vh; }
+  .bar { padding: 12px 20px; border-bottom: 1px solid #141414; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+  .hero { padding: clamp(28px, 5vw, 52px) 24px; border-bottom: 1px solid #141414; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+  .avatar-img, .avatar-fallback { width: 92px; height: 92px; object-fit: cover; border: 1px solid #141414; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 28px; background: var(--accent); color: #fff; }
+  h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 46px); line-height: 1.15; }
+  .role { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+  .bio { margin: 0 0 22px; max-width: 58ch; color: #44403c; font-size: 15px; }
+  .cta { display: inline-block; padding: 12px 20px; background: var(--accent); color: #fff; border: 1px solid #141414; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .menu-item { padding: 22px; border-right: 1px solid #141414; border-bottom: 1px solid #141414; }
+  .idx { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+  .menu-item h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.3; }
+  .menu-item p { margin: 0; font-size: 13.5px; color: #57534e; }
+  .mochi-credit { padding: 18px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #57534e; text-align: center; }
+  .mochi-credit a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  @media (max-width: 680px) { .hero { grid-template-columns: 1fr; } .menu-item { border-right: 0; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <span>${esc(s.location)}</span>
+      <span>${esc(s.contact)}</span>
+    </div>
+    <header class="hero">
+      <div>
+        <div class="role">${esc(s.role)}</div>
+        <h1>${esc(s.name)}</h1>
+        <p class="bio">${esc(s.bio)}</p>
+        ${s.ctaText ? `<a class="cta" href="${esc(safeHref(s.ctaUrl))}" target="_blank" rel="noreferrer">${esc(s.ctaText)} →</a>` : ''}
+      </div>
+      ${avatarHtml}
+    </header>
+    <section class="grid">${cardsHtml}</section>
+    ${footerBadge}
+  </div>
+</body>
+</html>`;
+      }
+
+      // Default: 'bio' — Editorial Warm Bio Link
+      const linksHtml = s.items.map((it) => `
+        <a class="link-card" href="${esc(safeHref(it.url))}" target="_blank" rel="noreferrer">
+          <div>
+            <strong>${esc(it.title)}</strong>
+            ${it.sub ? `<span>${esc(it.sub)}</span>` : ''}
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      `).join('');
+
+      return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${esc(s.name)} — Trang Liên Kết</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --accent: ${esc(s.accent)}; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5efe6; color: #1a1816; font-family: 'Be Vietnam Pro', system-ui, sans-serif; line-height: 1.6; padding: 36px 16px 48px; }
+  .card { max-width: 560px; margin: 0 auto; background: #fbf8f2; border: 1px solid #d9cebe; padding: clamp(22px, 5vw, 38px); }
+  .profile { text-align: center; padding-bottom: 22px; border-bottom: 1px solid #d9cebe; margin-bottom: 20px; }
+  .avatar-img, .avatar-fallback { width: 84px; height: 84px; margin: 0 auto 14px; object-fit: cover; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Lora', serif; font-weight: 700; font-size: 28px; color: var(--accent); background: #fff; }
+  h1 { margin: 0 0 6px; font-family: 'Lora', Georgia, serif; font-size: 28px; line-height: 1.25; }
+  .role { margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .bio { margin: 0 auto 14px; font-size: 14px; color: #57534e; max-width: 44ch; }
+  .meta { font-size: 12px; color: #78716c; }
+  .links { display: flex; flex-direction: column; gap: 10px; }
+  .link-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid #1a1816; background: #fff; color: #1a1816; text-decoration: none; transition: background-color 0.15s, color 0.15s; }
+  .link-card:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .link-card strong { display: block; font-size: 14px; }
+  .link-card span { display: block; font-size: 12px; opacity: 0.78; margin-top: 2px; }
+  .arrow { font-size: 18px; font-weight: 700; flex-shrink: 0; }
+  .cta { display: block; text-align: center; margin-top: 18px; padding: 12px 16px; background: var(--accent); color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 700; }
+  .mochi-credit { margin-top: 22px; text-align: center; font-size: 11.5px; color: #78716c; }
+  .mochi-credit a { color: var(--accent); font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <header class="profile">
+      ${avatarHtml}
+      <h1>${esc(s.name)}</h1>
+      <p class="role">${esc(s.role)}</p>
+      <p class="bio">${esc(s.bio)}</p>
+      <div class="meta">${esc(s.location)} ${s.contact ? '• ' + esc(s.contact) : ''}</div>
+    </header>
+    <nav class="links" aria-label="Liên kết chính">${linksHtml}</nav>
+    ${s.ctaText ? `<a class="cta" href="${esc(safeHref(s.ctaUrl))}" target="_blank" rel="noreferrer">${esc(s.ctaText)}</a>` : ''}
+    ${footerBadge}
+  </main>
+</body>
+</html>`;
+    }
+
+    const els = {
+      name: document.getElementById('fName'),
+      role: document.getElementById('fRole'),
+      bio: document.getElementById('fBio'),
+      contact: document.getElementById('fContact'),
+      location: document.getElementById('fLocation'),
+      ctaText: document.getElementById('fCtaText'),
+      ctaUrl: document.getElementById('fCtaUrl'),
+      colorCustom: document.getElementById('fColorCustom'),
+      itemsContainer: document.getElementById('itemsContainer'),
+      itemsHeading: document.getElementById('itemsHeading'),
+      previewFrame: document.getElementById('previewFrame'),
+      previewLabel: document.getElementById('previewLabel'),
+      toast: document.getElementById('toast'),
+    };
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => els.toast.classList.remove('show'), 2600);
+    }
+
+    function syncInputsFromState() {
+      els.name.value = state.name;
+      els.role.value = state.role;
+      els.bio.value = state.bio;
+      els.contact.value = state.contact;
+      els.location.value = state.location;
+      els.ctaText.value = state.ctaText;
+      els.ctaUrl.value = state.ctaUrl;
+      els.colorCustom.value = state.accent;
+      els.itemsHeading.textContent = PRESETS[currentTpl].itemsLabel;
+      els.previewLabel.textContent = `XEM TRƯỚC TRỰC TIẾP • ${PRESETS[currentTpl].label}`;
+      document.querySelectorAll('.swatch').forEach((sw) => {
+        sw.setAttribute('aria-pressed', sw.dataset.color.toLowerCase() === state.accent.toLowerCase() ? 'true' : 'false');
+      });
+      renderItemsEditor();
+      updatePreview();
+    }
+
+    function renderItemsEditor() {
+      els.itemsContainer.innerHTML = '';
+      state.items.forEach((it, idx) => {
+        const box = document.createElement('div');
+        box.className = 'item-row';
+        box.innerHTML = `
+          <div class="item-row-head">
+            <span>MỤC #${idx + 1}</span>
+            <button class="del-btn" type="button" data-del="${idx}">Xóa</button>
+          </div>
+          <input type="text" placeholder="Tiêu đề mục" value="${esc(it.title)}" data-field="title" data-idx="${idx}" />
+          <input type="text" placeholder="Mô tả phụ / giá / thời gian" value="${esc(it.sub)}" data-field="sub" data-idx="${idx}" />
+          ${currentTpl === 'bio' ? `<input type="url" placeholder="Đường dẫn https://..." value="${esc(it.url)}" data-field="url" data-idx="${idx}" />` : ''}
+        `;
+        els.itemsContainer.appendChild(box);
+      });
+
+      els.itemsContainer.querySelectorAll('input').forEach((inp) => {
+        inp.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.idx);
+          const f = e.target.dataset.field;
+          state.items[i][f] = e.target.value;
+          updatePreview();
+        });
+      });
+      els.itemsContainer.querySelectorAll('[data-del]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          state.items.splice(Number(e.target.dataset.del), 1);
+          renderItemsEditor();
+          updatePreview();
+        });
+      });
+    }
+
+    function updatePreview() {
+      els.previewFrame.srcdoc = buildExportHtml();
+    }
+
+    ['name', 'role', 'bio', 'contact', 'location', 'ctaText', 'ctaUrl'].forEach((key) => {
+      els[key].addEventListener('input', (e) => {
+        state[key] = e.target.value;
+        updatePreview();
+      });
+    });
+
+    document.querySelectorAll('.tpl-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentTpl = btn.dataset.tpl;
+        document.querySelectorAll('.tpl-btn').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tpl === currentTpl ? 'true' : 'false'));
+        const savedAvatar = state.avatarDataUrl;
+        state = clonePreset(currentTpl);
+        state.avatarDataUrl = savedAvatar;
+        syncInputsFromState();
+      });
+    });
+
+    document.querySelectorAll('.swatch').forEach((sw) => {
+      sw.addEventListener('click', () => {
+        state.accent = sw.dataset.color;
+        els.colorCustom.value = state.accent;
+        document.querySelectorAll('.swatch').forEach((b) => b.setAttribute('aria-pressed', b === sw ? 'true' : 'false'));
+        updatePreview();
+      });
+    });
+
+    els.colorCustom.addEventListener('input', (e) => {
+      state.accent = e.target.value;
+      document.querySelectorAll('.swatch').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      updatePreview();
+    });
+
+    document.getElementById('fAvatarFile').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.avatarDataUrl = String(reader.result || '');
+        updatePreview();
+        showToast('Đã cập nhật ảnh đại diện!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btnAddItem').addEventListener('click', () => {
+      state.items.push({ title: 'Mục mới', sub: 'Mô tả ngắn...', url: 'https://' });
+      renderItemsEditor();
+      updatePreview();
+    });
+
+    document.querySelectorAll('.dev-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isMobile = btn.dataset.dev === 'mobile';
+        document.querySelectorAll('.dev-btn').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        els.previewFrame.classList.toggle('mobile', isMobile);
+      });
+    });
+
+    document.getElementById('btnDownload').addEventListener('click', () => {
+      const html = buildExportHtml();
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast('Đã tải xuống file index.html miễn phí!');
+    });
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildExportHtml());
+        showToast('Đã sao chép toàn bộ mã HTML!');
+      } catch {
+        showToast('Trình duyệt chặn copy — hãy dùng nút Tải file index.html.');
+      }
+    });
+
+    document.getElementById('btnPrint').addEventListener('click', () => {
+      try {
+        els.previewFrame.contentWindow?.focus();
+        els.previewFrame.contentWindow?.print();
+      } catch {
+        showToast('Hãy tải file index.html rồi mở trình duyệt bấm Ctrl+P để in PDF.');
+      }
+    });
+
+    syncInputsFromState();
+  </script>
+</body>
+</html>
